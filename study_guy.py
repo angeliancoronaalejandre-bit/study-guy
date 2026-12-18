@@ -73,7 +73,7 @@ Texto de la página {chunk["page"]}:
 
     response = client.messages.create(
         model="claude-haiku-5-5",
-        max_tokens=400,
+        max_tokens=600,
         messages=[{"role": "user", "content": prompt}],
     )
     return response.content[0].text
