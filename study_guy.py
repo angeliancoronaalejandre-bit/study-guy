@@ -59,12 +59,30 @@ Pregunta: {question}"""
     )
     return response.content[0].text
 
+def summarize(chunk):
+    prompt = f"""Act as an expert teacher whose only goal is to help a student understand and remember this text.
 
+Write a summary in Spanish:
+- Use 3 to 5 short bullet points.
+- Explain the ideas in simple words.
+- End with one everyday example or comparison that makes the main idea easy to remember.
+
+Texto de la página {chunk["page"]}:
+{chunk["text"]}"""
+
+
+    response = client.messages.create(
+        model="claude-haiku-5-5",
+        max_tokens=400,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return response.content[0].text
 pages = read_pdf("clase.pdf")
 chunks = make_chunks(pages)
+# print(ask("¿Qué es RAG?", chunks))
+# print()
+# print(ask("¿Qué hace un agente de IA?", chunks))
+# print()
+# print(ask("¿Cuál es la capital de Francia?", chunks))
 
-print(ask("¿Qué es RAG?", chunks))
-print()
-print(ask("¿Qué hace un agente de IA?", chunks))
-print()
-print(ask("¿Cuál es la capital de Francia?", chunks))
+print(summarize(chunks[1]))   # page 2: aprendizaje automático
